@@ -10,7 +10,7 @@ export const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD
     ? {
         ssl: {
           require: true,
-          rejectUnauthorized: true,
+          rejectUnauthorized: env.DB_SSL_REJECT_UNAUTHORIZED,
         },
       }
     : undefined,

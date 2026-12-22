@@ -17,6 +17,7 @@ const envSchema = z.object({
   DB_USER: z.string().min(1, 'DB_USER is required'),
   DB_PASSWORD: z.string().min(12, 'DB_PASSWORD must be at least 12 characters'),
   DB_SSL: booleanFromString.default(false),
+  DB_SSL_REJECT_UNAUTHORIZED: booleanFromString.default(true),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
 
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
